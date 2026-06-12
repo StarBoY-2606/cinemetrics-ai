@@ -1,0 +1,28 @@
+# Python build files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Large Netflix raw dataset or parsed CSV intermediates
+data/raw/
+data/processed/train.csv
+data/processed/test.csv
+data/processed/cleaned_ratings.csv
+
+# Models (except tracked baseline examples)
+models/*.pkl
+
+# Visual telemetry
+figures/*.png
+figures/*.log
+figures/eda_report.txt
+
+# Local virtual environment variables
+.env
+venv/
+env/
+.streamlit/

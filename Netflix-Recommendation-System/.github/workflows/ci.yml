@@ -1,0 +1,38 @@
+name: CI pipeline validation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.9"
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Complete Calibration Pipeline (Subset Test)
+      run: |
+        # Triggers full pipeline validating ETL + SVD + CF fitting
+        python main.py --max_rows 20000
+
+    - name: Verify Model Weights Generation
+      run: |
+        if [ ! -f "models/svd_model.pkl" ] || [ ! -f "models/cf_model.pkl" ]; then
+          echo "Error: ML Pipeline did not output trained binary states!"
+          exit 1
+        fi
+        echo "Perfect: Models generated successfully."
